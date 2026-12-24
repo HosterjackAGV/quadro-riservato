@@ -1,5 +1,5 @@
 /* Service worker: la pagina si apre anche senza rete. Le chiamate a GitHub non passano di qui. */
-const CACHE = 'salute-6abcf0b089';
+const CACHE = 'salute-9d041a084d';
 const FILE = ['./', './index.html', './manifest.webmanifest', './icona-180.png', './icona-192.png', './icona-512.png'];
 // se manca anche un solo file l'installazione fallisce: resta il service worker di prima con la sua copia
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
